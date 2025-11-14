@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safira Habiba - Aksesoris Gelang</title>
+    <style>
+        /* Gaya CSS Dasar (Bisa Ditingkatkan) */
+        body { font-family: sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; padding: 1em; text-align: center; }
+        .container { width: 80%; margin: 20px auto; display: flex; flex-wrap: wrap; justify-content: space-between; }
+        .product-card { background-color: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; width: 30%; box-sizing: border-box; text-align: center; }
+        .product-card h3 { color: #8a2be2; } /* Warna Ungu untuk Nama Produk */
+        .product-card p { font-size: 1.2em; font-weight: bold; color: #e91e63; } /* Warna Merah Muda untuk Harga */
+        .cart-section { background-color: #fff; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px; }
+        .checkout-form { background-color: #fff; padding: 20px; border: 1px solid #ddd; }
+        button { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>💎 Safira Habiba Aksesoris Gelang</h1>
+        <p>Gelang Unik dan Cantik untuk Setiap Gaya</p>
+    </header>
+
+    <div class="container">
+
+        <div class="product-card" id="gelang-1">
+            <h3>Gelang Kristal Safir</h3>
+            <p>Rp 75.000</p>
+            <button onclick="addToCart('Gelang Kristal Safir', 75000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="product-card" id="gelang-2">
+            <h3>Gelang Manik Habiba</h3>
+            <p>Rp 50.000</p>
+            <button onclick="addToCart('Gelang Manik Habiba', 50000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="product-card" id="gelang-3">
+            <h3>Gelang Etnik Bali</h3>
+            <p>Rp 99.000</p>
+            <button onclick="addToCart('Gelang Etnik Bali', 99000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="cart-section" style="width: 100%;">
+            <h2>🛒 Keranjang Belanja</h2>
+            <ul id="cart-items">
+                </ul>
+            <p><strong>Total: Rp <span id="cart-total">0</span></strong></p>
+            <button onclick="clearCart()">Kosongkan Keranjang</button>
+        </div>
+
+        <div class="checkout-form" style="width: 100%;">
+            <h2>📦 Data Pengiriman & Alamat</h2>
+            <form id="address-form" onsubmit="processCheckout(event)">
+                <label for="name">Nama Lengkap:</label><br>
+                <input type="text" id="name" required><br><br>
+
+                <label for="address">Alamat Lengkap:</label><br>
+                <textarea id="address" rows="4" required></textarea><br><br>
+
+                <label for="phone">Nomor Telepon:</label><br>
+                <input type="tel" id="phone" required><br><br>
+
+                <button type="submit">Proses Checkout (Simulasi)</button>
+            </form>
+            <div id="checkout-message" style="margin-top: 15px; color: green; font-weight: bold;"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let cart = []; // Array untuk menyimpan item di keranjang
+
+        // Fungsi untuk menambahkan produk ke keranjang
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartDisplay();
+            alert(name + ' telah ditambahkan ke keranjang!');
+        }
+
+        // Fungsi untuk memperbarui tampilan keranjang dan total
+        function updateCartDisplay() {
+            const cartItemsElement = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            let total = 0;
+            
+            // Mengosongkan daftar yang ada
+            cartItemsElement.innerHTML = ''; 
+
+            // Menambahkan setiap item ke daftar
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - Rp ${item.price.toLocaleString('id-ID')}`;
+                cartItemsElement.appendChild(li);
+                total += item.price;
+            });
+
+            // Memperbarui total
+            cartTotalElement.textContent = total.toLocaleString('id-ID');
+        }
+
+        // Fungsi untuk mengosongkan keranjang
+        function clearCart() {
+            cart = [];
+            updateCartDisplay();
+            alert('Keranjang telah dikosongkan.');
+        }
+
+        // Fungsi untuk memproses checkout (simulasi)
+        function processCheckout(event) {
+            event.preventDefault(); // Mencegah form submit default
+            
+            if (cart.length === 0) {
+                alert('Keranjang belanja masih kosong! Silakan tambahkan gelang.');
+                return;
+            }
+
+            const name = document.getElementById('name').value;
+            const address = document.getElementById('address').value;
+            const phone = document.getElementById('phone').value;
+            const total = document.getElementById('cart-total').textContent;
+            
+            const message = document.getElementById('checkout-message');
+            message.innerHTML = `Terima kasih, **${name}**! Pesanan senilai **Rp ${total}** akan dikirim ke **${address}**. Kami akan segera menghubungi Anda di ${phone}. <br> (Ini adalah simulasi, tidak ada pemrosesan pembayaran nyata.)`;
+            
+            // Simulasi pengosongan keranjang setelah pesanan
+            clearCart(); 
+        }
+
+        // Jalankan saat halaman dimuat
+        updateCartDisplay(); 
+    </script>
+
+</body>
+</html>
